@@ -1,0 +1,4 @@
+flask
+imapclient
+transformers
+torch

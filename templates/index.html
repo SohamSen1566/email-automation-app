@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Automation App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Email Automation App</h1>
+    <form method="post">
+        <label>Email:</label><br>
+        <input name="email" type="email" required><br><br>
+        <label>App Password:</label><br>
+        <input name="password" type="password" required><br><br>
+        <label>IMAP Server (e.g., imap.gmail.com):</label><br>
+        <input name="imap_server" type="text" value="imap.gmail.com" required><br><br>
+        <input type="submit" value="Login and Analyze">
+    </form>
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+    {% if emails %}
+        <h2>Inbox Scan Results</h2>
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Subject</th>
+                <th>From</th>
+                <th>Suspicious?</th>
+                <th>Draft Reply</th>
+                <th>Tag</th>
+            </tr>
+            {% for email in emails %}
+            <tr>
+                <td>{{ email.subject }}</td>
+                <td>{{ email.from_ }}</td>
+                <td>{{ 'Yes' if email.suspicious else 'No' }}</td>
+                <td>{{ email.draft_reply }}</td>
+                <td>{{ email.tag }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
